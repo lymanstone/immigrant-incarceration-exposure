@@ -17,6 +17,8 @@ The Manhattan Institute argues that age-specific comparisons flatter immigrants,
 
 1.00 means the same rate as US-born men of the same race at the same ages.
 
+Against the **nationwide average** (everyone of the same sex and age: all races, US-born and foreign-born), foreign-born men who arrived by 16 are at 0.65: 0.41 for NH whites, 0.27 for NH Asians and 0.80 for other races. All foreign-born men are at 0.47, and US-born men at 1.12.
+
 ## Method
 
 - **Data.** ACS 1-year PUMS person files for 2006–2024, pooled, from the Census Bureau (`csv_pus.zip`). 2020 is excluded because of its experimental weights and disrupted group-quarters collection.
@@ -25,7 +27,10 @@ The Manhattan Institute argues that age-specific comparisons flatter immigrants,
 - **Race.** NH white alone; NH Asian alone; everyone else as "other", also split into Hispanic, NH Black and NH other.
 - **Status.** US-born (CIT 1), naturalized (CIT 4) and not a citizen (CIT 5). People born in Puerto Rico or the territories, or abroad to US-citizen parents, are kept in the full files but left out of the comparisons.
 - **Years in the US since 16** = age − max(16, age at arrival), with age at arrival = age − (survey year − year of entry). For the US-born it is age − 16, so "arrived by 16" is the group matched to the US-born on both age and duration.
-- **Ratios** are indirect standardization: observed institutionalized ÷ expected at US-born single-year-of-age rates of the same race and sex.
+- **Ratios** are indirect standardization: observed institutionalized ÷ expected at the benchmark's single-year-of-age rates for the same sex. There are three benchmarks:
+  - US-born people of the same race (the default);
+  - US-born NH whites;
+  - the nationwide average, which is everyone in the sample: all races, and US-born, foreign-born, Puerto Rico/territory-born and born abroad to US-citizen parents. It therefore includes the immigrants being compared.
 - **Standard errors** use successive-difference replication with the 80 replicate weights, summed across years.
 - **Rates are prevalence (a stock), not admission hazards.**
 
@@ -34,7 +39,7 @@ The Manhattan Institute argues that age-specific comparisons flatter immigrants,
 - `index.html` is the interactive page. It is self-contained: d3 v7, the chart code and the data it draws are all inlined.
 - `data/` holds tidy CSVs:
   - Page tables: `sir_by_exposure.csv`, `robustness.csv`, `grid_age_x_dur16.csv`, `grid_age_x_arrival.csv`, `single_age_x_dur16.csv` and `diagnostics.csv`.
-  - Full outputs: `summary_sir.csv` (ratios against three reference groups, with period, age-range and imputation variants), `rates_age5_x_dur5.csv`, `rates_age5_x_arrival.csv` and `rates_single_age_x_dur16.zip`. These include the school-enrolled universe and all citizenship codes.
+  - Full outputs: `summary_sir.csv` (ratios against four benchmarks — same-race US-born, NH-white US-born, all US-born and the nationwide average — with period, age-range and imputation variants), `rates_age5_x_dur5.csv`, `rates_age5_x_arrival.csv` and `rates_single_age_x_dur16.zip`. These include the school-enrolled universe, all citizenship codes, and an `everyone` status that pools them.
 - `scripts/` holds the pipeline:
   - `01_build_cells.py` turns the raw PUMS zips into weighted cells by year. It needs the zips on local disk; set `DL` and the paths in `zpath()`.
   - `03_rates.py` computes the rates.
