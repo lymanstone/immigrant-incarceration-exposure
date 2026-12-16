@@ -1,0 +1,11 @@
+key,label,value
+yoe_alloc_inst_naturalized,Year of entry imputed: institutionalized naturalized men (%),30.7
+yoe_alloc_inst_noncitizen,Year of entry imputed: institutionalized non-citizen men (%),23.8
+yoe_alloc_hh_foreign_born,Year of entry imputed: foreign-born men in households (%),15.2
+yoe_alloc_inst_fb_2021_2024,"Year of entry imputed: institutionalized foreign-born men, 2021-24 (%)",51.7
+pob_alloc_inst_us_born,Place of birth imputed: institutionalized US-born men (%),7.4
+pob_alloc_hh_us_born,Place of birth imputed: US-born men in households (%),8.9
+cit_alloc_inst_naturalized,Citizenship imputed: institutionalized naturalized men (%),16.4
+inst_enrolled_pct,Institutionalized men reporting school enrollment (%),7.9
+full_share_inst_fb_reported,"Arrived by 16, among institutionalized foreign-born men with reported year of entry (%)",43.7
+full_share_inst_fb_imputed,"Arrived by 16, among institutionalized foreign-born men with imputed year of entry (%)",47.0
