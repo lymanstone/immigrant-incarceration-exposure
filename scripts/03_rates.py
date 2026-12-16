@@ -29,7 +29,7 @@ SEX = {'male': [1], 'female': [2], 'both': [1, 2]}
 RACE = {'nh_white': [1], 'nh_asian': [2], 'other': [3, 4, 5],
         'hispanic': [3], 'nh_black': [4], 'nh_other': [5], 'all': [1, 2, 3, 4, 5]}
 STATUS = {'us_born': [1], 'naturalized': [4], 'noncitizen': [5], 'foreign_born': [4, 5],
-          'pr_territory_born': [2], 'born_abroad_us_parent': [3]}
+          'pr_territory_born': [2], 'born_abroad_us_parent': [3], 'everyone': [1, 2, 3, 4, 5]}
 UNIV = {'not_enrolled': [0], 'all': [0, 1]}
 
 def rate_table(b, by):

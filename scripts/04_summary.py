@@ -12,6 +12,8 @@ reference:
   ref = 'us_born_same_race'  US-born of the same race group (and sex, universe)
   ref = 'us_born_nh_white'   US-born NH white (same sex, universe)
   ref = 'us_born_all'        all US-born (same sex, universe)
+  ref = 'nationwide'         everyone in the sample: all races, US-born and foreign-born (incl. PR/territory-born
+                             and born abroad to US parents), same sex and universe
 Output: data/summary_sir.csv
 """
 import numpy as np, pandas as pd, itertools, warnings
@@ -84,7 +86,8 @@ for (vname, (b0, per, NY)), (sx, sv), (un, uv), (ag, (a0, a1)) in itertools.prod
     # reference age-specific rates
     refs = {}
     for rname, rmask in [('us_born_nh_white', (base.nat == 1) & (base.race6 == 1)),
-                         ('us_born_all', base.nat == 1)]:
+                         ('us_born_all', base.nat == 1),
+                         ('nationwide', np.ones(len(base), bool))]:
         p, i, _, _ = by_age(base[rmask]); refs[rname] = i / p
     for (rc, rv), (st, stv) in itertools.product(RACE.items(), STATUS.items()):
         d = base[base.race6.isin(rv) & base.nat.isin(stv)]
@@ -102,7 +105,7 @@ for (vname, (b0, per, NY)), (sx, sv), (un, uv), (ag, (a0, a1)) in itertools.prod
                        rate_pct=100 * O['w'] / P['w'])
             rr = (O[R].values / P[R].values)
             out['rate_se_pct'] = 100 * np.sqrt(4 / 80 * np.sum((rr - O['w'] / P['w']) ** 2))
-            for rname in ['us_born_same_race', 'us_born_nh_white', 'us_born_all']:
+            for rname in ['us_born_same_race', 'us_born_nh_white', 'us_born_all', 'nationwide']:
                 ref = refs[rname].reindex(pop.index)
                 E = (pop * ref).sum()               # expected, full + replicates
                 sir = O['w'] / E['w']

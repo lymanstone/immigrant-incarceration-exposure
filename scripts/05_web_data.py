@@ -16,7 +16,11 @@ out = pd.DataFrame({
     'sir_nh_white': m.sir_us_born_nh_white.round(4),
     'sir_nh_white_lo': (m.sir_us_born_nh_white - 1.96 * m.sir_us_born_nh_white_se).clip(lower=0).round(4),
     'sir_nh_white_hi': (m.sir_us_born_nh_white + 1.96 * m.sir_us_born_nh_white_se).round(4),
+    'sir_nation': m.sir_nationwide.round(4),
+    'sir_nation_lo': (m.sir_nationwide - 1.96 * m.sir_nationwide_se).clip(lower=0).round(4),
+    'sir_nation_hi': (m.sir_nationwide + 1.96 * m.sir_nationwide_se).round(4),
     'usborn_same_race_rate_pct_at_this_age_mix': m.exp_rate_pct_us_born_same_race.round(4),
+    'nationwide_rate_pct_at_this_age_mix': m.exp_rate_pct_nationwide.round(4),
 })
 out.to_csv('web/sir_by_exposure.csv', index=False)
 # robustness: men, foreign-born and by status, key exposures
@@ -37,7 +41,8 @@ r[['key', 'check', 'race', 'status', 'exposure', 'n_inst', 'sir_same_race', 'se'
 # grids
 for name, col in [('rates_age5_x_dur5', 'dur5'), ('rates_age5_x_arrival', 'arrival')]:
     g = pd.read_csv(f'data/{name}.csv')
-    g = g[(g.universe == 'not_enrolled') & g.race.isin(RACES) & g.status.isin(STAT) & g.age5.isin(AGE5)]
+    g = g[(g.universe == 'not_enrolled') & g.race.isin(RACES) & g.age5.isin(AGE5)
+          & (g.status.isin(STAT) | ((g.status == 'everyone') & (g.race == 'all')))]
     g = g[['sex', 'race', 'status', 'age5', col, 'n', 'n_inst', 'pop_annual_avg', 'rate_pct', 'se_pct']].copy()
     g['pop_annual_avg'] = g.pop_annual_avg.round(0).astype(int)
     g['rate_pct'] = g.rate_pct.round(4); g['se_pct'] = g.se_pct.round(4)
@@ -45,7 +50,7 @@ for name, col in [('rates_age5_x_dur5', 'dur5'), ('rates_age5_x_arrival', 'arriv
     g.to_csv(f'web/{"grid_age_x_dur16" if col == "dur5" else "grid_age_x_arrival"}.csv', index=False)
 # single-year download table (not enrolled, 3 race groups asked for + hispanic/black, 3 statuses + foreign_born)
 t = pd.read_csv('data/rates_single_age_x_dur16.csv')
-t = t[(t.universe == 'not_enrolled') & t.race.isin(RACES) & t.status.isin(STAT)]
+t = t[(t.universe == 'not_enrolled') & t.race.isin(RACES) & (t.status.isin(STAT) | ((t.status == 'everyone') & (t.race == 'all')))]
 t = t[['sex', 'race', 'status', 'age', 'dur16', 'n', 'n_inst', 'pop_annual_avg', 'rate_pct', 'se_pct']]
 t['pop_annual_avg'] = t.pop_annual_avg.round(0).astype(int)
 t['rate_pct'] = t.rate_pct.round(4); t['se_pct'] = t.se_pct.round(4)

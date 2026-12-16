@@ -12,7 +12,7 @@ WEB, DATA, SRC, OUT = ROOT / 'web', ROOT / 'data', ROOT / 'site_src', ROOT / 'si
 SETS = {  # id: (json file, key fields, columns kept)
     'sir': ('sir_by_exposure.json', ['sex', 'race', 'status', 'exposure'],
             ['sex', 'race', 'status', 'exposure', 'n_inst', 'rate_pct', 'sir_same_race', 'sir_same_race_lo', 'sir_same_race_hi',
-             'sir_nh_white', 'sir_nh_white_lo', 'sir_nh_white_hi']),
+             'sir_nh_white', 'sir_nh_white_lo', 'sir_nh_white_hi', 'sir_nation', 'sir_nation_lo', 'sir_nation_hi']),
     'robust': ('robustness.json', ['check', 'race', 'status', 'exposure'],
                ['check', 'race', 'status', 'exposure', 'n_inst', 'sir_same_race', 'se']),
     'grid_dur': ('grid_age_x_dur16.json', ['sex', 'race', 'status', 'age5', 'dur5'],
